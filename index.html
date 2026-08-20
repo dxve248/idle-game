@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Realm of Idling - RPG Idle Game</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Class Selection Modal -->
+    <div id="class-modal" class="modal">
+        <div class="modal-content">
+            <h2>Choose Your Class</h2>
+            <div class="class-options">
+                <div class="class-card" data-class="warrior">
+                    <div class="class-icon">&#9876;</div>
+                    <h3>Warrior</h3>
+                    <p>High HP and ATK. Master of melee combat.</p>
+                    <div class="class-stats">+15% HP, +10% ATK</div>
+                </div>
+                <div class="class-card" data-class="mage">
+                    <div class="class-icon">&#9733;</div>
+                    <h3>Mage</h3>
+                    <p>High CRIT and SPD. Wields arcane power.</p>
+                    <div class="class-stats">+20% CRIT, +15% SPD</div>
+                </div>
+                <div class="class-card" data-class="rogue">
+                    <div class="class-icon">&#10006;</div>
+                    <h3>Rogue</h3>
+                    <p>High SPD and DGE. Strikes from shadows.</p>
+                    <div class="class-stats">+20% SPD, +15% DGE</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game UI -->
+    <div id="game-container">
+        <!-- Top Bar -->
+        <header id="top-bar">
+            <div class="game-title">Realm of Idling</div>
+            <div class="currency-bar">
+                <div class="currency gold">
+                    <span class="currency-icon">&#9733;</span>
+                    <span id="gold">0</span>
+                </div>
+                <div class="currency gems">
+                    <span class="currency-icon">&#9830;</span>
+                    <span id="gems">0</span>
+                </div>
+                <div class="currency prestige">
+                    <span class="currency-icon">&#9764;</span>
+                    <span id="prestige-points">0</span> PP
+                </div>
+            </div>
+            <div class="top-buttons">
+                <button id="save-btn" class="btn-small">Save</button>
+                <button id="export-btn" class="btn-small">Export</button>
+                <button id="import-btn" class="btn-small">Import</button>
+                <button id="prestige-btn" class="btn-small prestige-btn" disabled>Prestige</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content">
+            <!-- Left Panel: Character -->
+            <section id="left-panel" class="panel">
+                <div class="panel-header">
+                    <h2>Character</h2>
+                    <span id="class-display" class="class-badge">Warrior</span>
+                </div>
+                <div class="char-info">
+                    <div class="level-display">
+                        Level <span id="char-level">1</span>
+                    </div>
+                    <div class="xp-bar-container">
+                        <div id="xp-bar" class="xp-bar" style="width: 0%"></div>
+                        <span id="xp-text">0 / 100 XP</span>
+                    </div>
+                    <div class="hp-bar-container">
+                        <div id="hp-bar" class="hp-bar" style="width: 100%"></div>
+                        <span id="hp-text">100 / 100 HP</span>
+                    </div>
+                </div>
+                <div class="stats-section">
+                    <h3>Stats <span id="stat-points" class="stat-points-badge" style="display:none;">+0</span></h3>
+                    <div class="stat-row">
+                        <span class="stat-label">ATK</span>
+                        <span id="stat-atk" class="stat-value">10</span>
+                        <button class="stat-btn" data-stat="atk" style="display:none">+</button>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">DEF</span>
+                        <span id="stat-def" class="stat-value">5</span>
+                        <button class="stat-btn" data-stat="def" style="display:none">+</button>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">SPD</span>
+                        <span id="stat-spd" class="stat-value">5</span>
+                        <button class="stat-btn" data-stat="spd" style="display:none">+</button>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">CRIT</span>
+                        <span id="stat-crit" class="stat-value">5%</span>
+                        <button class="stat-btn" data-stat="crit" style="display:none">+</button>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">DGE</span>
+                        <span id="stat-dge" class="stat-value">3%</span>
+                        <button class="stat-btn" data-stat="dge" style="display:none">+</button>
+                    </div>
+                </div>
+
+                <!-- Equipment -->
+                <div class="equipment-section">
+                    <h3>Equipment</h3>
+                    <div class="equipment-slots">
+                        <div class="equip-slot" data-slot="weapon">
+                            <span class="equip-label">Weapon</span>
+                            <div id="equip-weapon" class="equip-item empty">Empty</div>
+                        </div>
+                        <div class="equip-slot" data-slot="armor">
+                            <span class="equip-label">Armor</span>
+                            <div id="equip-armor" class="equip-item empty">Empty</div>
+                        </div>
+                        <div class="equip-slot" data-slot="helmet">
+                            <span class="equip-label">Helmet</span>
+                            <div id="equip-helmet" class="equip-item empty">Empty</div>
+                        </div>
+                        <div class="equip-slot" data-slot="boots">
+                            <span class="equip-label">Boots</span>
+                            <div id="equip-boots" class="equip-item empty">Empty</div>
+                        </div>
+                        <div class="equip-slot" data-slot="accessory">
+                            <span class="equip-label">Accessory</span>
+                            <div id="equip-accessory" class="equip-item empty">Empty</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: Combat -->
+            <section id="center-panel" class="panel">
+                <div class="panel-header">
+                    <h2>Combat</h2>
+                    <div class="zone-selector">
+                        <button id="zone-prev" class="btn-tiny">&lt;</button>
+                        <span id="zone-name">Green Forest</span>
+                        <button id="zone-next" class="btn-tiny">&gt;</button>
+                    </div>
+                </div>
+                <div class="combat-area">
+                    <div class="combatant player-side">
+                        <div id="player-avatar" class="avatar player-avatar">&#9876;</div>
+                        <div class="combatant-name">You</div>
+                    </div>
+                    <div id="combat-log" class="combat-log">
+                        <div class="log-entry">Welcome to Realm of Idling!</div>
+                    </div>
+                    <div class="combatant enemy-side">
+                        <div id="enemy-avatar" class="avatar enemy-avatar">&#128128;</div>
+                        <div id="enemy-name" class="combatant-name">Slime</div>
+                    </div>
+                </div>
+                <div class="combat-bars">
+                    <div class="combat-bar-row">
+                        <span class="combat-bar-label">You</span>
+                        <div class="combat-hp-bar-container">
+                            <div id="combat-hp-player" class="combat-hp-bar" style="width: 100%"></div>
+                        </div>
+                    </div>
+                    <div class="combat-bar-row">
+                        <span id="combat-enemy-label" class="combat-bar-label">Slime</span>
+                        <div class="combat-hp-bar-container">
+                            <div id="combat-hp-enemy" class="combat-hp-bar enemy" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory -->
+                <div class="inventory-section">
+                    <h3>Inventory <span id="inv-count">(0/20)</span></h3>
+                    <div id="inventory-grid" class="inventory-grid"></div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Tabs -->
+            <section id="right-panel" class="panel">
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="shop">Shop</button>
+                    <button class="tab-btn" data-tab="skills">Skills</button>
+                    <button class="tab-btn" data-tab="zones">Zones</button>
+                    <button class="tab-btn" data-tab="achievements">Feats</button>
+                    <button class="tab-btn" data-tab="prestige">Prestige</button>
+                </div>
+
+                <!-- Shop Tab -->
+                <div id="tab-shop" class="tab-content active">
+                    <div class="shop-section">
+                        <h3>Equipment Shop</h3>
+                        <div id="shop-items" class="shop-items"></div>
+                        <button id="refresh-shop" class="btn-medium">Refresh (10g)</button>
+                    </div>
+                    <div class="shop-section">
+                        <h3>Potions</h3>
+                        <div class="shop-items">
+                            <div class="shop-item">
+                                <span>Health Potion (10 HP)</span>
+                                <button class="buy-btn" data-type="potion-small" data-cost="10">10g</button>
+                            </div>
+                            <div class="shop-item">
+                                <span>Health Potion (50 HP)</span>
+                                <button class="buy-btn" data-type="potion-medium" data-cost="50">50g</button>
+                            </div>
+                            <div class="shop-item">
+                                <span>Health Potion (200 HP)</span>
+                                <button class="buy-btn" data-type="potion-large" data-cost="200">200g</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shop-section">
+                        <h3>Stat Boosts</h3>
+                        <div class="shop-items">
+                            <div class="shop-item">
+                                <span>+1 ATK permanently</span>
+                                <button class="buy-btn" data-type="boost-atk" data-cost="100">100g</button>
+                            </div>
+                            <div class="shop-item">
+                                <span>+1 DEF permanently</span>
+                                <button class="buy-btn" data-type="boost-def" data-cost="100">100g</button>
+                            </div>
+                            <div class="shop-item">
+                                <span>+1 SPD permanently</span>
+                                <button class="buy-btn" data-type="boost-spd" data-cost="100">100g</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skills Tab -->
+                <div id="tab-skills" class="tab-content">
+                    <div class="skills-section">
+                        <h3>Active Skills (Auto-cast)</h3>
+                        <div id="active-skills" class="skills-grid"></div>
+                    </div>
+                    <div class="skills-section">
+                        <h3>Passive Skills</h3>
+                        <div id="passive-skills" class="skills-grid"></div>
+                    </div>
+                </div>
+
+                <!-- Zones Tab -->
+                <div id="tab-zones" class="tab-content">
+                    <div id="zones-list" class="zones-list"></div>
+                </div>
+
+                <!-- Achievements Tab -->
+                <div id="tab-achievements" class="tab-content">
+                    <div id="achievements-list" class="achievements-list"></div>
+                </div>
+
+                <!-- Prestige Tab -->
+                <div id="tab-prestige" class="tab-content">
+                    <div class="prestige-info">
+                        <p>Prestige resets your progress but grants <strong>Prestige Points</strong> based on your level.</p>
+                        <p>You earn <span id="prestige-gain">0</span> PP on next prestige.</p>
+                    </div>
+                    <div id="prestige-upgrades" class="prestige-upgrades"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip" style="display: none;"></div>
+
+    <!-- Import Modal -->
+    <div id="import-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Import Save</h2>
+            <textarea id="import-text" rows="10" placeholder="Paste your save data here..."></textarea>
+            <div class="modal-buttons">
+                <button id="import-confirm" class="btn-medium">Import</button>
+                <button id="import-cancel" class="btn-medium">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
