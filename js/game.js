@@ -1,12 +1,12 @@
 // ==================== GAME DATA ====================
 
-const CLASS_DATA = {
+var CLASS_DATA = {
     warrior: { name: 'Warrior', icon: '\u2694', hpMult: 1.15, atkMult: 1.10, defMult: 1.0, spdMult: 1.0, critMult: 1.0, dgeMult: 1.0 },
     mage:    { name: 'Mage',    icon: '\u2605', hpMult: 1.0,  atkMult: 1.0,  defMult: 1.0, spdMult: 1.15, critMult: 1.20, dgeMult: 1.0 },
     rogue:   { name: 'Rogue',   icon: '\u2716', hpMult: 1.0,  atkMult: 1.0,  defMult: 1.0, spdMult: 1.20, critMult: 1.0, dgeMult: 1.15 }
 };
 
-const ZONES = [
+var ZONES = [
     { id: 'forest',     name: 'Green Forest',     level: 1,  boss: 'Forest Treant',   unlockLevel: 1,  xpMult: 1.0, goldMult: 1.0 },
     { id: 'cave',       name: 'Dark Cave',         level: 5,  boss: 'Cave Troll',      unlockLevel: 5,  xpMult: 1.3, goldMult: 1.3 },
     { id: 'graveyard',  name: 'Haunted Graveyard', level: 12, boss: 'Lich King',       unlockLevel: 12, xpMult: 1.6, goldMult: 1.6 },
@@ -19,7 +19,7 @@ const ZONES = [
     { id: 'void',       name: 'The Void',          level: 100,boss: 'Void Emperor',    unlockLevel: 100,xpMult: 7.0, goldMult: 7.0 }
 ];
 
-const ENEMIES_PER_ZONE = {
+var ENEMIES_PER_ZONE = {
     forest:    [{ name: 'Slime', icon: '\uD83D\uDFE2', hp: 20, atk: 3, def: 1, xp: 5, gold: 3 },
                 { name: 'Rat', icon: '\uD83D\uDC00', hp: 15, atk: 4, def: 0, xp: 4, gold: 2 },
                 { name: 'Goblin', icon: '\uD83D\uDC7A', hp: 30, atk: 5, def: 2, xp: 7, gold: 5 }],
@@ -52,7 +52,7 @@ const ENEMIES_PER_ZONE = {
                 { name: 'Entropy Spawn', icon: '\uD83D\uDC80', hp: 1100, atk: 95, def: 60, xp: 650, gold: 480 }]
 };
 
-const RARITY = {
+var RARITY = {
     common:    { name: 'Common',    color: '#9e9e9e', statMult: 1.0,  dropWeight: 50 },
     uncommon:  { name: 'Uncommon',  color: '#4caf50', statMult: 1.5,  dropWeight: 30 },
     rare:      { name: 'Rare',      color: '#2196f3', statMult: 2.2,  dropWeight: 14 },
@@ -60,10 +60,10 @@ const RARITY = {
     legendary: { name: 'Legendary', color: '#ff9800', statMult: 5.0,  dropWeight: 1 }
 };
 
-const SLOT_NAMES = ['weapon', 'armor', 'helmet', 'boots', 'accessory'];
-const STAT_NAMES = ['atk', 'def', 'spd', 'crit', 'dge'];
+var SLOT_NAMES = ['weapon', 'armor', 'helmet', 'boots', 'accessory'];
+var STAT_NAMES = ['atk', 'def', 'spd', 'crit', 'dge'];
 
-const EQUIP_BASES = {
+var EQUIP_BASES = {
     weapon:   [{ name: 'Sword', atk: [3, 8] }, { name: 'Dagger', atk: [2, 6], spd: [1, 3] }, { name: 'Staff', atk: [1, 5], crit: [2, 5] }],
     armor:    [{ name: 'Chestplate', def: [3, 8], hp: [10, 30] }, { name: 'Robe', def: [1, 4], spd: [1, 3] }, { name: 'Leather', def: [2, 5], dge: [1, 3] }],
     helmet:   [{ name: 'Helmet', def: [2, 5], hp: [5, 15] }, { name: 'Crown', crit: [2, 5] }, { name: 'Hood', spd: [1, 3], dge: [1, 2] }],
@@ -71,33 +71,33 @@ const EQUIP_BASES = {
     accessory:[{ name: 'Ring', crit: [2, 6] }, { name: 'Amulet', hp: [10, 30] }, { name: 'Charm', dge: [2, 5] }]
 };
 
-const ACTIVE_SKILLS = [
-    { id: 'heal',       name: 'Heal',        desc: 'Restore 20% max HP',           maxLevel: 10, baseCost: 1, costMult: 1.5, effect: (lvl) => ({ healPct: 0.15 + lvl * 0.02 }) },
-    { id: 'powerStrike',name: 'Power Strike', desc: 'Deal 150% damage',            maxLevel: 10, baseCost: 1, costMult: 1.5, effect: (lvl) => ({ dmgMult: 1.3 + lvl * 0.05 }) },
-    { id: 'shield',     name: 'Shield',       desc: 'Block 30% damage for 3 turns', maxLevel: 10, baseCost: 1, costMult: 1.5, effect: (lvl) => ({ blockPct: 0.25 + lvl * 0.03, turns: 3 }) },
-    { id: 'lifesteal',  name: 'Lifesteal',    desc: 'Heal 10% of damage dealt',     maxLevel: 10, baseCost: 2, costMult: 1.8, effect: (lvl) => ({ stealPct: 0.08 + lvl * 0.02 }) },
-    { id: 'rage',       name: 'Rage',         desc: '+20% ATK for 5 turns',         maxLevel: 10, baseCost: 2, costMult: 1.8, effect: (lvl) => ({ atkBuff: 0.15 + lvl * 0.03, turns: 5 }) }
+var ACTIVE_SKILLS = [
+    { id: 'heal',       name: 'Heal',        desc: 'Restore 20% max HP',           maxLevel: 10, baseCost: 1, costMult: 1.5, effect: function(lvl) { return { healPct: 0.15 + lvl * 0.02 }; } },
+    { id: 'powerStrike',name: 'Power Strike', desc: 'Deal 150% damage',            maxLevel: 10, baseCost: 1, costMult: 1.5, effect: function(lvl) { return { dmgMult: 1.3 + lvl * 0.05 }; } },
+    { id: 'shield',     name: 'Shield',       desc: 'Block 30% damage for 3 turns', maxLevel: 10, baseCost: 1, costMult: 1.5, effect: function(lvl) { return { blockPct: 0.25 + lvl * 0.03, turns: 3 }; } },
+    { id: 'lifesteal',  name: 'Lifesteal',    desc: 'Heal 10% of damage dealt',     maxLevel: 10, baseCost: 2, costMult: 1.8, effect: function(lvl) { return { stealPct: 0.08 + lvl * 0.02 }; } },
+    { id: 'rage',       name: 'Rage',         desc: '+20% ATK for 5 turns',         maxLevel: 10, baseCost: 2, costMult: 1.8, effect: function(lvl) { return { atkBuff: 0.15 + lvl * 0.03, turns: 5 }; } }
 ];
 
-const PASSIVE_SKILLS = [
-    { id: 'xpBoost',    name: 'XP Boost',      desc: '+10% XP gain per level',     maxLevel: 20, baseCost: 1, costMult: 1.4, effect: (lvl) => ({ xpMult: 1.0 + lvl * 0.1 }) },
-    { id: 'goldFind',   name: 'Gold Find',     desc: '+10% gold gain per level',   maxLevel: 20, baseCost: 1, costMult: 1.4, effect: (lvl) => ({ goldMult: 1.0 + lvl * 0.1 }) },
-    { id: 'toughness',  name: 'Toughness',     desc: '+5% max HP per level',       maxLevel: 20, baseCost: 1, costMult: 1.4, effect: (lvl) => ({ hpMult: 1.0 + lvl * 0.05 }) },
-    { id: 'critMastery',name: 'Crit Mastery',  desc: '+2% crit chance per level',  maxLevel: 15, baseCost: 2, costMult: 1.6, effect: (lvl) => ({ critAdd: lvl * 2 }) },
-    { id: 'dodge',      name: 'Evasion',       desc: '+2% dodge chance per level',  maxLevel: 15, baseCost: 2, costMult: 1.6, effect: (lvl) => ({ dgeAdd: lvl * 2 }) },
-    { id: 'lootMaster', name: 'Loot Master',   desc: '+5% better equipment rolls', maxLevel: 10, baseCost: 2, costMult: 1.8, effect: (lvl) => ({ lootBonus: lvl * 0.05 }) }
+var PASSIVE_SKILLS = [
+    { id: 'xpBoost',    name: 'XP Boost',      desc: '+10% XP gain per level',     maxLevel: 20, baseCost: 1, costMult: 1.4, effect: function(lvl) { return { xpMult: 1.0 + lvl * 0.1 }; } },
+    { id: 'goldFind',   name: 'Gold Find',     desc: '+10% gold gain per level',   maxLevel: 20, baseCost: 1, costMult: 1.4, effect: function(lvl) { return { goldMult: 1.0 + lvl * 0.1 }; } },
+    { id: 'toughness',  name: 'Toughness',     desc: '+5% max HP per level',       maxLevel: 20, baseCost: 1, costMult: 1.4, effect: function(lvl) { return { hpMult: 1.0 + lvl * 0.05 }; } },
+    { id: 'critMastery',name: 'Crit Mastery',  desc: '+2% crit chance per level',  maxLevel: 15, baseCost: 2, costMult: 1.6, effect: function(lvl) { return { critAdd: lvl * 2 }; } },
+    { id: 'dodge',      name: 'Evasion',       desc: '+2% dodge chance per level',  maxLevel: 15, baseCost: 2, costMult: 1.6, effect: function(lvl) { return { dgeAdd: lvl * 2 }; } },
+    { id: 'lootMaster', name: 'Loot Master',   desc: '+5% better equipment rolls', maxLevel: 10, baseCost: 2, costMult: 1.8, effect: function(lvl) { return { lootBonus: lvl * 0.05 }; } }
 ];
 
-const PRESTIGE_UPGRADES = [
-    { id: 'prestigeXP',     name: 'Eternal Wisdom',   desc: '+25% XP per purchase',   maxLevel: 20, baseCost: 1, costMult: 1.8, effect: (lvl) => ({ xpMult: 1.0 + lvl * 0.25 }) },
-    { id: 'prestigeGold',   name: 'Midas Touch',      desc: '+25% Gold per purchase',  maxLevel: 20, baseCost: 1, costMult: 1.8, effect: (lvl) => ({ goldMult: 1.0 + lvl * 0.25 }) },
-    { id: 'prestigeDmg',    name: 'Primordial Power',  desc: '+10% ATK per purchase',  maxLevel: 20, baseCost: 1, costMult: 1.8, effect: (lvl) => ({ atkMult: 1.0 + lvl * 0.10 }) },
-    { id: 'prestigeDef',    name: 'Ancient Armor',     desc: '+10% DEF per purchase',  maxLevel: 20, baseCost: 1, costMult: 1.8, effect: (lvl) => ({ defMult: 1.0 + lvl * 0.10 }) },
-    { id: 'prestigeCrit',   name: 'Destiny',           desc: '+3% Crit per purchase',  maxLevel: 15, baseCost: 2, costMult: 2.0, effect: (lvl) => ({ critAdd: lvl * 3 }) },
-    { id: 'prestigeLoot',   name: 'Fortune',           desc: '+10% loot quality',       maxLevel: 10, baseCost: 3, costMult: 2.5, effect: (lvl) => ({ lootBonus: lvl * 0.10 }) }
+var PRESTIGE_UPGRADES = [
+    { id: 'prestigeXP',     name: 'Eternal Wisdom',   desc: '+25% XP per purchase',   maxLevel: 20, baseCost: 1, costMult: 1.8, effect: function(lvl) { return { xpMult: 1.0 + lvl * 0.25 }; } },
+    { id: 'prestigeGold',   name: 'Midas Touch',      desc: '+25% Gold per purchase',  maxLevel: 20, baseCost: 1, costMult: 1.8, effect: function(lvl) { return { goldMult: 1.0 + lvl * 0.25 }; } },
+    { id: 'prestigeDmg',    name: 'Primordial Power',  desc: '+10% ATK per purchase',  maxLevel: 20, baseCost: 1, costMult: 1.8, effect: function(lvl) { return { atkMult: 1.0 + lvl * 0.10 }; } },
+    { id: 'prestigeDef',    name: 'Ancient Armor',     desc: '+10% DEF per purchase',  maxLevel: 20, baseCost: 1, costMult: 1.8, effect: function(lvl) { return { defMult: 1.0 + lvl * 0.10 }; } },
+    { id: 'prestigeCrit',   name: 'Destiny',           desc: '+3% Crit per purchase',  maxLevel: 15, baseCost: 2, costMult: 2.0, effect: function(lvl) { return { critAdd: lvl * 3 }; } },
+    { id: 'prestigeLoot',   name: 'Fortune',           desc: '+10% loot quality',       maxLevel: 10, baseCost: 3, costMult: 2.5, effect: function(lvl) { return { lootBonus: lvl * 0.10 }; } }
 ];
 
-const ACHIEVEMENTS = [
+var ACHIEVEMENTS = [
     { id: 'kill10',      name: 'Beginner Slayer',  desc: 'Kill 10 enemies',         target: 10,     stat: 'totalKills',    reward: 5 },
     { id: 'kill100',     name: 'Monster Hunter',    desc: 'Kill 100 enemies',        target: 100,    stat: 'totalKills',    reward: 10 },
     { id: 'kill1000',    name: 'Legend Slayer',     desc: 'Kill 1,000 enemies',      target: 1000,   stat: 'totalKills',    reward: 25 },
@@ -139,31 +139,31 @@ function xpForLevel(level) {
 }
 
 function pickWeighted(items) {
-    let totalWeight = items.reduce((sum, item) => sum + (item.weight || 1), 0);
-    let r = Math.random() * totalWeight;
-    for (let item of items) {
-        r -= (item.weight || 1);
-        if (r <= 0) return item;
+    var totalWeight = items.reduce(function(sum, item) { return sum + (item.weight || 1); }, 0);
+    var r = Math.random() * totalWeight;
+    for (var i = 0; i < items.length; i++) {
+        r -= (items[i].weight || 1);
+        if (r <= 0) return items[i];
     }
     return items[items.length - 1];
 }
 
 function generateEquipment(zoneLevel, lootBonus) {
     lootBonus = lootBonus || 0;
-    let slot = SLOT_NAMES[rand(0, SLOT_NAMES.length - 1)];
-    let bases = EQUIP_BASES[slot];
-    let base = bases[rand(0, bases.length - 1)];
+    var slot = SLOT_NAMES[rand(0, SLOT_NAMES.length - 1)];
+    var bases = EQUIP_BASES[slot];
+    var base = bases[rand(0, bases.length - 1)];
 
-    let rarityPool = Object.entries(RARITY).map(function(entry) {
-        return { key: entry[0], weight: entry[1].dropWeight * (1 + lootBonus) };
+    var rarityPool = Object.keys(RARITY).map(function(key) {
+        return { key: key, weight: RARITY[key].dropWeight * (1 + lootBonus) };
     });
-    let rarityKey = pickWeighted(rarityPool).key;
-    let rarity = RARITY[rarityKey];
+    var rarityKey = pickWeighted(rarityPool).key;
+    var rarity = RARITY[rarityKey];
 
-    let level = Math.max(1, zoneLevel + rand(-2, 3));
-    let statMult = rarity.statMult * (1 + level * 0.12);
+    var level = Math.max(1, zoneLevel + rand(-2, 3));
+    var statMult = rarity.statMult * (1 + level * 0.12);
 
-    let item = {
+    var item = {
         slot: slot,
         name: base.name,
         rarity: rarityKey,
@@ -174,8 +174,8 @@ function generateEquipment(zoneLevel, lootBonus) {
 
     Object.keys(base).forEach(function(stat) {
         if (stat === 'name') return;
-        let range = base[stat];
-        let val = Math.floor((rand(range[0], range[1]) * statMult) + level * 0.3);
+        var range = base[stat];
+        var val = Math.floor((rand(range[0], range[1]) * statMult) + level * 0.3);
         if (stat === 'crit' || stat === 'dge') {
             item.stats[stat] = Math.min(val, 30 + level);
         } else {
@@ -184,6 +184,15 @@ function generateEquipment(zoneLevel, lootBonus) {
     });
 
     return item;
+}
+
+function sellPrice(item) {
+    return Math.floor((3 + item.level * 2) * RARITY[item.rarity].statMult);
+}
+
+function getStatBoostCost(stat) {
+    var count = game.player.bonusStats[stat] || 0;
+    return Math.floor(100 * Math.pow(1.5, count));
 }
 
 // ==================== GAME STATE ====================
@@ -235,7 +244,9 @@ var game = {
     shopItems: [],
     settings: {
         autoSave: true,
-        lastSave: Date.now()
+        lastSave: Date.now(),
+        gameSpeed: 1,
+        lastOnline: Date.now()
     }
 };
 
@@ -355,6 +366,29 @@ var combatState = {
     skillCooldowns: {}
 };
 
+function spawnFloatingText(text, type, targetEl) {
+    var container = document.getElementById('floating-damage');
+    if (!container) return;
+    var el = document.createElement('div');
+    el.className = 'float-dmg ' + type;
+    el.textContent = text;
+
+    var combatArea = document.getElementById('combat-area');
+    var areaRect = combatArea.getBoundingClientRect();
+    var targetRect = targetEl.getBoundingClientRect();
+
+    var x = targetRect.left - areaRect.left + targetRect.width / 2 + rand(-20, 20);
+    var y = targetRect.top - areaRect.top + rand(-10, 10);
+
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    container.appendChild(el);
+
+    setTimeout(function() {
+        if (el.parentNode) el.parentNode.removeChild(el);
+    }, 1000);
+}
+
 function playerAttack() {
     var enemy = game.combat.currentEnemy;
     if (!enemy || !game.combat.inCombat) return;
@@ -369,6 +403,9 @@ function playerAttack() {
     }
 
     enemy.hp -= damage;
+
+    var enemyEl = document.getElementById('enemy-avatar');
+    spawnFloatingText('-' + formatNum(damage), isCrit ? 'crit-dmg' : 'player-dmg', enemyEl);
     addLog('You deal ' + formatNum(damage) + ' damage' + (isCrit ? ' (CRIT!)' : '') + '!', isCrit ? 'crit' : 'damage');
 
     animateAvatar('player', 'attack');
@@ -404,9 +441,13 @@ function enemyAttack() {
 
     var isDodged = Math.random() * 100 < stats.dge;
     if (isDodged) {
+        var playerEl = document.getElementById('player-avatar');
+        spawnFloatingText('MISS', 'dodge-text', playerEl);
         addLog('You dodge the attack!', 'dodge');
     } else {
         game.player.hp -= damage;
+        var playerEl2 = document.getElementById('player-avatar');
+        spawnFloatingText('-' + formatNum(damage), 'enemy-dmg', playerEl2);
         addLog(enemy.name + ' deals ' + formatNum(damage) + ' damage!', 'damage');
     }
 
@@ -490,15 +531,20 @@ function enemyDefeated() {
             game.player.inventory.push(item);
             addLog('Found: ' + RARITY[item.rarity].name + ' ' + item.name + ' (' + item.slot + ')', 'loot');
         } else {
-            var sellPrice = Math.floor(5 + item.level * 2 * RARITY[item.rarity].statMult);
-            game.player.gold += sellPrice;
-            game.stats.totalGold += sellPrice;
-            addLog('Inventory full! Sold ' + item.name + ' for ' + sellPrice + 'g', 'loot');
+            var sp = sellPrice(item);
+            game.player.gold += sp;
+            game.stats.totalGold += sp;
+            addLog('Inventory full! Sold ' + item.name + ' for ' + sp + 'g', 'sell');
         }
     }
 
     checkAchievements();
-    spawnEnemy(false);
+    if (!game.combat.isBossFight) {
+        spawnEnemy(false);
+    } else {
+        game.combat.isBossFight = false;
+        spawnEnemy(false);
+    }
 }
 
 function gainXP(amount) {
@@ -512,6 +558,7 @@ function gainXP(amount) {
         if (game.player.level > game.stats.maxLevel) game.stats.maxLevel = game.player.level;
         addLog('Level Up! You are now level ' + game.player.level + '! (+3 stat points)', 'level');
         checkZoneUnlocks();
+        renderPrestige();
     }
 }
 
@@ -528,8 +575,8 @@ function useSkill(skillId) {
         var heal = Math.floor(stats.maxHp * eff.healPct);
         game.player.hp = Math.min(stats.maxHp, game.player.hp + heal);
         addLog('Heal restores ' + heal + ' HP!', 'heal');
-        updatePlayerUI();
-        updateCombatUI();
+        var playerEl = document.getElementById('player-avatar');
+        spawnFloatingText('+' + heal, 'heal-dmg', playerEl);
     }
 
     if (eff.dmgMult) {
@@ -541,19 +588,19 @@ function useSkill(skillId) {
     if (eff.blockPct) {
         combatState.playerShieldTurns = eff.turns;
         combatState.playerShieldPct = eff.blockPct;
-        addLog('Shield activated! Block ' + (eff.blockPct * 100).toFixed(0) + '% for ' + eff.turns + ' turns', 'dodge');
+        addLog('Shield active! Block ' + (eff.blockPct * 100).toFixed(0) + '% for ' + eff.turns + ' turns', 'dodge');
     }
 
     if (eff.stealPct) {
         combatState.playerLifestealPct = eff.stealPct;
         combatState.skillCooldowns[skillId] = 8;
-        addLog('Lifesteal activated! Heal ' + (eff.stealPct * 100).toFixed(0) + '% of damage dealt', 'heal');
+        addLog('Lifesteal active! Heal ' + (eff.stealPct * 100).toFixed(0) + '% of damage', 'heal');
     }
 
     if (eff.atkBuff) {
         combatState.playerRageTurns = eff.turns;
         combatState.playerRagePct = eff.atkBuff;
-        addLog('Rage activated! +' + (eff.atkBuff * 100).toFixed(0) + '% ATK for ' + eff.turns + ' turns', 'crit');
+        addLog('Rage! +' + (eff.atkBuff * 100).toFixed(0) + '% ATK for ' + eff.turns + ' turns', 'crit');
     }
 }
 
@@ -578,7 +625,7 @@ function addLog(text, type) {
     entry.textContent = text;
     combatLogEl.appendChild(entry);
     logCount++;
-    if (logCount > 100) {
+    if (logCount > 80) {
         combatLogEl.removeChild(combatLogEl.firstChild);
         logCount--;
     }
@@ -630,6 +677,29 @@ function updatePlayerUI() {
     classBadge.textContent = cls.name;
     classBadge.className = 'class-badge ' + game.player.className;
 
+    document.getElementById('potion-small-count').textContent = game.player.potions.small;
+    document.getElementById('potion-medium-count').textContent = game.player.potions.medium;
+    document.getElementById('potion-large-count').textContent = game.player.potions.large;
+
+    document.getElementById('qs-kills').textContent = formatNum(game.stats.totalKills);
+    document.getElementById('qs-bosses').textContent = game.stats.bossesKilled;
+    document.getElementById('qs-gold').textContent = formatNum(game.stats.totalGold);
+
+    ['atk', 'def', 'spd'].forEach(function(stat) {
+        var btn = document.getElementById('boost-' + stat + '-btn');
+        if (btn) {
+            var cost = getStatBoostCost(stat);
+            btn.textContent = formatNum(cost) + 'g';
+            btn.disabled = game.player.gold < cost;
+        }
+    });
+
+    var sellSelBtn = document.getElementById('sell-selected');
+    if (sellSelBtn) {
+        var selectedItems = document.querySelectorAll('.inv-item.selected');
+        sellSelBtn.disabled = selectedItems.length === 0;
+    }
+
     updateEquipmentUI();
     updateInventoryUI();
     updateCombatUI();
@@ -643,15 +713,25 @@ function updateCombatUI() {
     document.getElementById('zone-name').textContent = zone.name;
 
     document.getElementById('enemy-avatar').textContent = enemy.icon;
-    document.getElementById('enemy-name').textContent = enemy.name + (game.combat.isBossFight ? ' (BOSS)' : '');
+    var enemyNameText = enemy.name + (game.combat.isBossFight ? ' (BOSS)' : '');
+    document.getElementById('enemy-name').textContent = enemyNameText;
     document.getElementById('combat-enemy-label').textContent = enemy.name;
+
+    var enemyAvatarEl = document.getElementById('enemy-avatar');
+    if (game.combat.isBossFight) {
+        enemyAvatarEl.classList.add('boss-glow');
+    } else {
+        enemyAvatarEl.classList.remove('boss-glow');
+    }
 
     var stats = getPlayerStats();
     var playerHpPct = (game.player.hp / stats.maxHp * 100);
     document.getElementById('combat-hp-player').style.width = playerHpPct + '%';
+    document.getElementById('combat-hp-player-text').textContent = Math.floor(playerHpPct) + '%';
 
     var enemyHpPct = Math.max(0, (enemy.hp / enemy.maxHp * 100));
     document.getElementById('combat-hp-enemy').style.width = enemyHpPct + '%';
+    document.getElementById('combat-hp-enemy-text').textContent = Math.floor(enemyHpPct) + '%';
 }
 
 function updateEquipmentUI() {
@@ -661,7 +741,7 @@ function updateEquipmentUI() {
         if (item) {
             el.textContent = RARITY[item.rarity].name + ' ' + item.name;
             el.className = 'equip-item rarity-' + item.rarity;
-            el.onmouseenter = function(e) { showTooltip(e, item); };
+            el.onmouseenter = function(e) { showTooltip(e, item, 'equip'); };
             el.onmouseleave = hideTooltip;
             el.onclick = function() { unequipItem(slot); };
         } else {
@@ -683,26 +763,62 @@ function updateInventoryUI() {
         var el = document.createElement('div');
         el.className = 'inv-item rarity-' + item.rarity;
         el.textContent = item.name.substring(0, 6);
-        el.onmouseenter = function(e) { showTooltip(e, item); };
+        el.setAttribute('data-idx', idx);
+        el.onmouseenter = function(e) { showTooltip(e, item, 'inv', idx); };
         el.onmouseleave = hideTooltip;
-        el.onclick = function() { equipItem(idx); };
+        el.onclick = function(e) {
+            if (e.shiftKey) {
+                sellItem(idx);
+            } else {
+                equipItem(idx);
+            }
+        };
+        el.oncontextmenu = function(e) {
+            e.preventDefault();
+            sellItem(idx);
+        };
         grid.appendChild(el);
     });
 }
 
-function showTooltip(e, item) {
+function showTooltip(e, item, context, idx) {
     var tt = document.getElementById('tooltip');
-    var statsText = Object.entries(item.stats).map(function(entry) {
-        return '<div class="tt-stat">+' + entry[1] + ' ' + entry[0].toUpperCase() + '</div>';
+    var statsText = Object.keys(item.stats).map(function(key) {
+        return '<div class="tt-stat">+' + item.stats[key] + ' ' + key.toUpperCase() + '</div>';
     }).join('');
+
+    var sellInfo = '<div class="tt-sell">Right-click or Shift+click to sell for ' + sellPrice(item) + 'g</div>';
+
+    var compareHtml = '';
+    if (context === 'inv' && game.player.equipment[item.slot]) {
+        var equipped = game.player.equipment[item.slot];
+        var equipTotal = 0;
+        var itemTotal = 0;
+        Object.keys(equipped.stats).forEach(function(k) { equipTotal += equipped.stats[k]; });
+        Object.keys(item.stats).forEach(function(k) { itemTotal += item.stats[k]; });
+        if (itemTotal > equipTotal) {
+            compareHtml = '<div class="tt-compare"><span class="tt-better">Better than equipped</span></div>';
+        } else if (itemTotal < equipTotal) {
+            compareHtml = '<div class="tt-compare"><span class="tt-worse">Worse than equipped</span></div>';
+        } else {
+            compareHtml = '<div class="tt-compare">Equal to equipped</div>';
+        }
+    }
+
     tt.innerHTML =
         '<div class="tt-name" style="color:' + RARITY[item.rarity].color + '">' + RARITY[item.rarity].name + ' ' + item.name + '</div>' +
         '<div class="tt-type">' + item.slot.charAt(0).toUpperCase() + item.slot.slice(1) + ' - Level ' + item.level + '</div>' +
         statsText +
-        '<div class="tt-desc">Click to equip</div>';
+        compareHtml +
+        '<div class="tt-desc">' + (context === 'equip' ? 'Click to unequip' : 'Click to equip') + '</div>' +
+        sellInfo;
     tt.style.display = 'block';
-    tt.style.left = (e.clientX + 15) + 'px';
-    tt.style.top = (e.clientY + 15) + 'px';
+    var ttX = e.clientX + 15;
+    var ttY = e.clientY + 15;
+    if (ttX + 250 > window.innerWidth) ttX = e.clientX - 265;
+    if (ttY + 200 > window.innerHeight) ttY = e.clientY - 200;
+    tt.style.left = ttX + 'px';
+    tt.style.top = ttY + 'px';
 }
 
 function hideTooltip() {
@@ -748,6 +864,36 @@ function unequipItem(slot) {
     updatePlayerUI();
 }
 
+function sellItem(invIdx) {
+    var item = game.player.inventory[invIdx];
+    if (!item) return;
+    var price = sellPrice(item);
+    game.player.gold += price;
+    game.stats.totalGold += price;
+    game.player.inventory.splice(invIdx, 1);
+    addLog('Sold ' + RARITY[item.rarity].name + ' ' + item.name + ' for ' + price + 'g', 'sell');
+    updatePlayerUI();
+}
+
+function sellAllCommons() {
+    var sold = 0;
+    var totalGold = 0;
+    for (var i = game.player.inventory.length - 1; i >= 0; i--) {
+        if (game.player.inventory[i].rarity === 'common') {
+            var price = sellPrice(game.player.inventory[i]);
+            totalGold += price;
+            game.player.inventory.splice(i, 1);
+            sold++;
+        }
+    }
+    if (sold > 0) {
+        game.player.gold += totalGold;
+        game.stats.totalGold += totalGold;
+        addLog('Sold ' + sold + ' common items for ' + totalGold + 'g', 'sell');
+        updatePlayerUI();
+    }
+}
+
 function shopRefresh() {
     game.shopItems = [];
     var zoneLevel = ZONES[game.currentZone].level;
@@ -765,18 +911,22 @@ function renderShop() {
     game.shopItems.forEach(function(shopEntry, idx) {
         var item = shopEntry.item;
         var price = shopEntry.price;
+        var canAfford = game.player.gold >= price;
+        var invFull = game.player.inventory.length >= game.player.inventoryMax;
         var div = document.createElement('div');
         div.className = 'shop-item';
-        var statsText = Object.entries(item.stats).map(function(entry) {
-            return '+' + entry[1] + ' ' + entry[0].toUpperCase();
+        var statsText = Object.keys(item.stats).map(function(key) {
+            return '+' + item.stats[key] + ' ' + key.toUpperCase();
         }).join(', ');
         div.innerHTML =
             '<div class="item-info">' +
                 '<span class="item-name" style="color:' + RARITY[item.rarity].color + '">' + RARITY[item.rarity].name + ' ' + item.name + '</span>' +
                 '<span class="item-stats">' + item.slot + ' | Lvl ' + item.level + ' | ' + statsText + '</span>' +
             '</div>' +
-            '<button class="buy-btn" data-idx="' + idx + '">' + formatNum(price) + 'g</button>';
-        div.querySelector('.buy-btn').onclick = function() { buyEquip(idx); };
+            '<button class="buy-btn" ' + (!canAfford || invFull ? 'disabled' : '') + '>' + formatNum(price) + 'g</button>';
+        if (canAfford && !invFull) {
+            div.querySelector('.buy-btn').onclick = function() { buyEquip(idx); };
+        }
         container.appendChild(div);
     });
 }
@@ -792,7 +942,7 @@ function buyEquip(idx) {
     game.player.gold -= shopEntry.price;
     game.player.inventory.push(shopEntry.item);
     game.shopItems.splice(idx, 1);
-    addLog('Bought ' + shopEntry.item.name + ' for ' + shopEntry.price + 'g', 'loot');
+    addLog('Bought ' + RARITY[shopEntry.item.rarity].name + ' ' + shopEntry.item.name + ' for ' + shopEntry.price + 'g', 'loot');
     updatePlayerUI();
     renderShop();
 }
@@ -807,10 +957,11 @@ function buyPotion(type) {
 }
 
 function buyStatBoost(stat) {
-    if (game.player.gold < 100) return;
-    game.player.gold -= 100;
+    var cost = getStatBoostCost(stat);
+    if (game.player.gold < cost) return;
+    game.player.gold -= cost;
     game.player.bonusStats[stat]++;
-    addLog('+1 ' + stat.toUpperCase() + ' permanently!', 'level');
+    addLog('+1 ' + stat.toUpperCase() + ' permanently! (Next: ' + getStatBoostCost(stat) + 'g)', 'level');
     updatePlayerUI();
 }
 
@@ -890,12 +1041,11 @@ function renderSkills() {
     ACTIVE_SKILLS.forEach(function(skill) {
         var lvl = game.skills.active[skill.id] || 0;
         var canUpgrade = game.player.level >= skill.baseCost + lvl * 3 && lvl < skill.maxLevel;
-        var cost = skill.baseCost + Math.floor(lvl * skill.costMult);
 
         var div = document.createElement('div');
         div.className = 'skill-item' + (lvl > 0 ? ' unlocked' : '');
         var btnClass = !canUpgrade ? (lvl >= skill.maxLevel ? 'maxed' : '') : '';
-        var btnText = lvl >= skill.maxLevel ? 'MAX' : 'Lvl ' + cost;
+        var btnText = lvl >= skill.maxLevel ? 'MAX' : 'Lv.' + (skill.baseCost + lvl * 3);
         div.innerHTML =
             '<div class="skill-info">' +
                 '<span class="skill-name">' + skill.name + ' <span class="skill-level">Lv.' + lvl + '/' + skill.maxLevel + '</span></span>' +
@@ -920,12 +1070,11 @@ function renderSkills() {
     PASSIVE_SKILLS.forEach(function(skill) {
         var lvl = game.skills.passive[skill.id] || 0;
         var canUpgrade = game.player.level >= skill.baseCost + lvl * 2 && lvl < skill.maxLevel;
-        var cost = skill.baseCost + Math.floor(lvl * skill.costMult);
 
         var div = document.createElement('div');
         div.className = 'skill-item' + (lvl > 0 ? ' unlocked' : '');
         var btnClass = !canUpgrade ? (lvl >= skill.maxLevel ? 'maxed' : '') : '';
-        var btnText = lvl >= skill.maxLevel ? 'MAX' : 'Lvl ' + cost;
+        var btnText = lvl >= skill.maxLevel ? 'MAX' : 'Lv.' + (skill.baseCost + lvl * 2);
         div.innerHTML =
             '<div class="skill-info">' +
                 '<span class="skill-name">' + skill.name + ' <span class="skill-level">Lv.' + lvl + '/' + skill.maxLevel + '</span></span>' +
@@ -955,7 +1104,7 @@ function checkAchievements() {
         if (val >= ach.target) {
             game.achievements[ach.id] = true;
             game.player.gems += ach.reward;
-            addLog('Achievement Unlocked: ' + ach.name + '! (+' + ach.reward + ' gems)', 'boss');
+            addLog('Achievement: ' + ach.name + '! (+' + ach.reward + ' gems)', 'boss');
             updatePlayerUI();
         }
     });
@@ -986,7 +1135,7 @@ function renderAchievements() {
 // ==================== PRESTIGE SYSTEM ====================
 
 function calculatePrestigeGain() {
-    return Math.max(0, Math.floor(Math.sqrt(game.player.level) - 3));
+    return Math.max(0, Math.floor(Math.sqrt(game.player.level) - 2));
 }
 
 function doPrestige() {
@@ -1013,6 +1162,7 @@ function doPrestige() {
     game.zonesUnlocked = [true, false, false, false, false, false, false, false, false, false];
     game.combat.killCount = 0;
     game.combat.bossKillCount = 0;
+    game.combat.isBossFight = false;
 
     game.player.hp = getPlayerStats().maxHp;
     combatState = { playerShieldTurns: 0, playerShieldPct: 0, playerRageTurns: 0, playerRagePct: 0, playerLifestealPct: 0, turnCount: 0, skillCooldowns: {} };
@@ -1029,6 +1179,7 @@ function doPrestige() {
 function renderPrestige() {
     document.getElementById('prestige-gain').textContent = calculatePrestigeGain();
     document.getElementById('prestige-btn').disabled = calculatePrestigeGain() <= 0;
+    document.getElementById('prestige-total').textContent = game.prestige.totalPoints;
 
     var container = document.getElementById('prestige-upgrades');
     container.innerHTML = '';
@@ -1064,6 +1215,7 @@ function renderPrestige() {
 
 function saveGame() {
     game.settings.lastSave = Date.now();
+    game.settings.lastOnline = Date.now();
     localStorage.setItem('realmOfIdling', JSON.stringify(game));
 }
 
@@ -1073,6 +1225,29 @@ function loadGame() {
     try {
         var saved = JSON.parse(data);
         game = deepMerge(game, saved);
+
+        var now = Date.now();
+        var offlineMs = now - (game.settings.lastOnline || now);
+        var offlineSec = Math.min(offlineMs / 1000, 7200);
+        if (offlineSec > 60 && game.player.level > 1) {
+            var stats = getPlayerStats();
+            var zone = ZONES[game.currentZone];
+            var xpPerSec = (stats.atk * 0.5) * zone.xpMult;
+            var goldPerSec = (stats.atk * 0.3) * zone.goldMult;
+            var offlineXP = Math.floor(xpPerSec * offlineSec * 0.5);
+            var offlineGold = Math.floor(goldPerSec * offlineSec * 0.5);
+            if (offlineXP > 0 || offlineGold > 0) {
+                setTimeout(function() {
+                    gainXP(offlineXP);
+                    game.player.gold += offlineGold;
+                    game.stats.totalGold += offlineGold;
+                    var mins = Math.floor(offlineSec / 60);
+                    addLog('Welcome back! Offline for ' + mins + ' min: +' + formatNum(offlineXP) + ' XP, +' + formatNum(offlineGold) + ' Gold', 'boss');
+                    updatePlayerUI();
+                }, 500);
+            }
+        }
+
         return true;
     } catch (e) {
         console.error('Failed to load save:', e);
@@ -1128,6 +1303,7 @@ function confirmImport() {
 var lastAttackTime = 0;
 var lastRegenTime = 0;
 var lastAutoSkillTime = 0;
+var regenTickCount = 0;
 
 function gameLoop(timestamp) {
     if (!game.combat.inCombat) {
@@ -1136,12 +1312,13 @@ function gameLoop(timestamp) {
     }
 
     var stats = getPlayerStats();
-    var attackInterval = Math.max(300, 1200 - stats.spd * 8);
+    var speed = game.settings.gameSpeed || 1;
+    var attackInterval = Math.max(150, (1200 - stats.spd * 8)) / speed;
 
     if (timestamp - lastAttackTime >= attackInterval) {
         lastAttackTime = timestamp;
         if (game.combat.currentEnemy && game.combat.currentEnemy.hp > 0 && game.player.hp > 0) {
-            if (timestamp - lastAutoSkillTime >= 3000) {
+            if (timestamp - lastAutoSkillTime >= (3000 / speed)) {
                 for (var i = 0; i < ACTIVE_SKILLS.length; i++) {
                     var skill = ACTIVE_SKILLS[i];
                     if (game.skills.active[skill.id] && !combatState.skillCooldowns[skill.id]) {
@@ -1155,16 +1332,20 @@ function gameLoop(timestamp) {
         }
     }
 
-    if (timestamp - lastRegenTime >= 5000) {
+    var regenInterval = 5000 / speed;
+    if (timestamp - lastRegenTime >= regenInterval) {
         lastRegenTime = timestamp;
+        regenTickCount++;
         var hpRegen = Math.floor(stats.maxHp * 0.03);
         if (game.player.hp < stats.maxHp && game.player.hp > 0) {
             game.player.hp = Math.min(stats.maxHp, game.player.hp + hpRegen);
-            if (hpRegen > 1) addLog('Regen: +' + hpRegen + ' HP', 'heal');
+            if (regenTickCount % 2 === 0 && hpRegen > 1) {
+                addLog('Regen: +' + hpRegen + ' HP', 'heal');
+            }
             updatePlayerUI();
             updateCombatUI();
         }
-        usePotion();
+        if (regenTickCount % 3 === 0) usePotion();
         tickCooldowns();
     }
 
@@ -1176,7 +1357,6 @@ function gameLoop(timestamp) {
 function init() {
     loadGame();
 
-    // Class selection
     var classModal = document.getElementById('class-modal');
     var savedClass = game.player.className;
     if (savedClass && game.player.level > 1) {
@@ -1194,24 +1374,39 @@ function init() {
         });
     }
 
-    // Zone navigation
     document.getElementById('zone-prev').onclick = function() { changeZone(-1); };
     document.getElementById('zone-next').onclick = function() { changeZone(1); };
 
-    // Stat allocation
+    document.getElementById('boss-btn').onclick = function() {
+        if (game.combat.isBossFight) return;
+        spawnEnemy(true);
+        addLog('BOSS FIGHT! ' + game.combat.currentEnemy.name + ' appears!', 'boss');
+    };
+
+    document.querySelectorAll('.speed-btn').forEach(function(btn) {
+        btn.onclick = function() {
+            document.querySelectorAll('.speed-btn').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            game.settings.gameSpeed = parseInt(btn.getAttribute('data-speed'));
+        };
+    });
+    var savedSpeed = game.settings.gameSpeed || 1;
+    document.querySelectorAll('.speed-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+        if (parseInt(btn.getAttribute('data-speed')) === savedSpeed) btn.classList.add('active');
+    });
+
     document.querySelectorAll('.stat-btn').forEach(function(btn) {
         btn.onclick = function() {
             var stat = btn.getAttribute('data-stat');
             if (game.player.statPoints > 0) {
                 game.player.statPoints--;
                 game.player.baseStats[stat]++;
-                addLog('+1 ' + stat.toUpperCase() + '!');
                 updatePlayerUI();
             }
         };
     });
 
-    // Tabs
     document.querySelectorAll('.tab-btn').forEach(function(btn) {
         btn.onclick = function() {
             document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
@@ -1221,7 +1416,6 @@ function init() {
         };
     });
 
-    // Shop buttons
     document.getElementById('refresh-shop').onclick = function() {
         if (game.player.gold >= 10) {
             game.player.gold -= 10;
@@ -1241,10 +1435,17 @@ function init() {
         };
     });
 
-    // Prestige
+    document.getElementById('sell-all-common').onclick = sellAllCommons;
+    document.getElementById('sell-selected').onclick = function() {
+        var selected = document.querySelectorAll('.inv-item.selected');
+        var indices = [];
+        selected.forEach(function(el) { indices.push(parseInt(el.getAttribute('data-idx'))); });
+        indices.sort(function(a, b) { return b - a; });
+        indices.forEach(function(idx) { sellItem(idx); });
+    };
+
     document.getElementById('prestige-btn').onclick = doPrestige;
 
-    // Save/Load/Export/Import
     document.getElementById('save-btn').onclick = function() { saveGame(); addLog('Game saved!', 'level'); };
     document.getElementById('export-btn').onclick = exportSave;
     document.getElementById('import-btn').onclick = importSave;
@@ -1253,7 +1454,6 @@ function init() {
         document.getElementById('import-modal').style.display = 'none';
     };
 
-    // Combat log click = heal
     document.getElementById('combat-log').onclick = function() {
         usePotion();
         updatePlayerUI();
@@ -1271,13 +1471,18 @@ function init() {
 
     requestAnimationFrame(gameLoop);
 
-    // Auto-save every 30 seconds
     setInterval(function() {
         if (game.settings.autoSave) saveGame();
     }, 30000);
 
-    // Check achievements periodically
     setInterval(checkAchievements, 5000);
+
+    setInterval(function() {
+        if (document.getElementById('tab-shop').classList.contains('active')) {
+            renderShop();
+        }
+        updatePlayerUI();
+    }, 2000);
 }
 
 function renderAll() {

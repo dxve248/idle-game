@@ -54,6 +54,11 @@
                 </div>
             </div>
             <div class="top-buttons">
+                <div class="speed-control">
+                    <button class="btn-tiny speed-btn active" data-speed="1">1x</button>
+                    <button class="btn-tiny speed-btn" data-speed="2">2x</button>
+                    <button class="btn-tiny speed-btn" data-speed="3">3x</button>
+                </div>
                 <button id="save-btn" class="btn-small">Save</button>
                 <button id="export-btn" class="btn-small">Export</button>
                 <button id="import-btn" class="btn-small">Import</button>
@@ -82,6 +87,14 @@
                         <span id="hp-text">100 / 100 HP</span>
                     </div>
                 </div>
+
+                <!-- Potion display -->
+                <div class="potion-bar">
+                    <span class="potion-icon" title="Small Potions">&#x1F48A;<span id="potion-small-count">0</span></span>
+                    <span class="potion-icon" title="Medium Potions">&#x1F48A;<span id="potion-medium-count">0</span></span>
+                    <span class="potion-icon" title="Large Potions">&#x1F48A;<span id="potion-large-count">0</span></span>
+                </div>
+
                 <div class="stats-section">
                     <h3>Stats <span id="stat-points" class="stat-points-badge" style="display:none;">+0</span></h3>
                     <div class="stat-row">
@@ -137,6 +150,13 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="qs-row"><span>Kills</span><span id="qs-kills">0</span></div>
+                    <div class="qs-row"><span>Bosses</span><span id="qs-bosses">0</span></div>
+                    <div class="qs-row"><span>Gold Earned</span><span id="qs-gold">0</span></div>
+                </div>
             </section>
 
             <!-- Center Panel: Combat -->
@@ -148,8 +168,9 @@
                         <span id="zone-name">Green Forest</span>
                         <button id="zone-next" class="btn-tiny">&gt;</button>
                     </div>
+                    <button id="boss-btn" class="btn-small boss-btn">Boss Fight</button>
                 </div>
-                <div class="combat-area">
+                <div class="combat-area" id="combat-area">
                     <div class="combatant player-side">
                         <div id="player-avatar" class="avatar player-avatar">&#9876;</div>
                         <div class="combatant-name">You</div>
@@ -161,6 +182,8 @@
                         <div id="enemy-avatar" class="avatar enemy-avatar">&#128128;</div>
                         <div id="enemy-name" class="combatant-name">Slime</div>
                     </div>
+                    <!-- Floating damage container -->
+                    <div id="floating-damage" class="floating-damage"></div>
                 </div>
                 <div class="combat-bars">
                     <div class="combat-bar-row">
@@ -168,18 +191,24 @@
                         <div class="combat-hp-bar-container">
                             <div id="combat-hp-player" class="combat-hp-bar" style="width: 100%"></div>
                         </div>
+                        <span id="combat-hp-player-text" class="combat-hp-text">100%</span>
                     </div>
                     <div class="combat-bar-row">
                         <span id="combat-enemy-label" class="combat-bar-label">Slime</span>
                         <div class="combat-hp-bar-container">
                             <div id="combat-hp-enemy" class="combat-hp-bar enemy" style="width: 100%"></div>
                         </div>
+                        <span id="combat-hp-enemy-text" class="combat-hp-text">100%</span>
                     </div>
                 </div>
 
                 <!-- Inventory -->
                 <div class="inventory-section">
                     <h3>Inventory <span id="inv-count">(0/20)</span></h3>
+                    <div class="inv-controls">
+                        <button id="sell-all-common" class="btn-tiny sell-btn">Sell Commons</button>
+                        <button id="sell-selected" class="btn-tiny sell-btn" disabled>Sell Selected</button>
+                    </div>
                     <div id="inventory-grid" class="inventory-grid"></div>
                 </div>
             </section>
@@ -203,35 +232,35 @@
                     </div>
                     <div class="shop-section">
                         <h3>Potions</h3>
-                        <div class="shop-items">
+                        <div class="shop-items" id="potion-shop">
                             <div class="shop-item">
-                                <span>Health Potion (10 HP)</span>
+                                <span>Health Potion (+10 HP)</span>
                                 <button class="buy-btn" data-type="potion-small" data-cost="10">10g</button>
                             </div>
                             <div class="shop-item">
-                                <span>Health Potion (50 HP)</span>
+                                <span>Health Potion (+50 HP)</span>
                                 <button class="buy-btn" data-type="potion-medium" data-cost="50">50g</button>
                             </div>
                             <div class="shop-item">
-                                <span>Health Potion (200 HP)</span>
+                                <span>Health Potion (+200 HP)</span>
                                 <button class="buy-btn" data-type="potion-large" data-cost="200">200g</button>
                             </div>
                         </div>
                     </div>
                     <div class="shop-section">
                         <h3>Stat Boosts</h3>
-                        <div class="shop-items">
+                        <div class="shop-items" id="stat-boost-shop">
                             <div class="shop-item">
                                 <span>+1 ATK permanently</span>
-                                <button class="buy-btn" data-type="boost-atk" data-cost="100">100g</button>
+                                <button class="buy-btn" data-type="boost-atk" data-cost="100" id="boost-atk-btn">100g</button>
                             </div>
                             <div class="shop-item">
                                 <span>+1 DEF permanently</span>
-                                <button class="buy-btn" data-type="boost-def" data-cost="100">100g</button>
+                                <button class="buy-btn" data-type="boost-def" data-cost="100" id="boost-def-btn">100g</button>
                             </div>
                             <div class="shop-item">
                                 <span>+1 SPD permanently</span>
-                                <button class="buy-btn" data-type="boost-spd" data-cost="100">100g</button>
+                                <button class="buy-btn" data-type="boost-spd" data-cost="100" id="boost-spd-btn">100g</button>
                             </div>
                         </div>
                     </div>
@@ -264,6 +293,7 @@
                     <div class="prestige-info">
                         <p>Prestige resets your progress but grants <strong>Prestige Points</strong> based on your level.</p>
                         <p>You earn <span id="prestige-gain">0</span> PP on next prestige.</p>
+                        <p class="prestige-total">Total PP earned: <span id="prestige-total">0</span></p>
                     </div>
                     <div id="prestige-upgrades" class="prestige-upgrades"></div>
                 </div>
