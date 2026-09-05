@@ -894,6 +894,22 @@ function sellAllCommons() {
     }
 }
 
+function sellAll() {
+    if (game.player.inventory.length === 0) return;
+    var totalGold = 0;
+    var count = 0;
+    for (var i = game.player.inventory.length - 1; i >= 0; i--) {
+        var price = sellPrice(game.player.inventory[i]);
+        totalGold += price;
+        game.player.inventory.splice(i, 1);
+        count++;
+    }
+    game.player.gold += totalGold;
+    game.stats.totalGold += totalGold;
+    addLog('Sold all ' + count + ' items for ' + totalGold + 'g', 'sell');
+    updatePlayerUI();
+}
+
 function shopRefresh() {
     game.shopItems = [];
     var zoneLevel = ZONES[game.currentZone].level;
@@ -1436,6 +1452,7 @@ function init() {
     });
 
     document.getElementById('sell-all-common').onclick = sellAllCommons;
+    document.getElementById('sell-all').onclick = sellAll;
     document.getElementById('sell-selected').onclick = function() {
         var selected = document.querySelectorAll('.inv-item.selected');
         var indices = [];
